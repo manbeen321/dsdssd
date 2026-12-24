@@ -1,0 +1,45 @@
+name: Build AuraGem OS Windows EXE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout complete project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Check project files
+        run: |
+          if (!(Test-Path "engine/googleApi.js")) { throw "Missing engine/googleApi.js" }
+          if (!(Test-Path "engine/geminiBrain.js")) { throw "Missing engine/geminiBrain.js" }
+          if (!(Test-Path "ui/capsule.html")) { throw "Missing ui/capsule.html" }
+          if (!(Test-Path "package.json")) { throw "Missing package.json" }
+
+      - name: Validate JavaScript
+        run: npm run check
+
+      - name: Build Windows executable
+        run: npm run build:win
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraGem-OS-Windows
+          path: dist/*-portable.exe
+          if-no-files-found: error
+          retention-days: 30
