@@ -1,0 +1,21 @@
+{
+  "name": "auragem-os",
+  "version": "1.0.0",
+  "description": "AuraGem OS - dynamic vision and live voice Windows desktop agent",
+  "main": "main.js",
+  "author": "AuraGem OS",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check engine/googleApi.js && node --check engine/modelCatalog.js && node --check engine/geminiBrain.js && node --check engine/winBridge.js && node --check engine/autoScroll.js && node --check ui/capsule.js && node --check ui/overlay.js",
+    "build:win": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win dir"
+  },
+  "dependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8",
+    "exceljs": "^4.4.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {}
+}
